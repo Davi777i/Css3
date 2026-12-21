@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encontro Web no Campus — Caixas e posicionamento</title>
+  <link rel="stylesheet" href="caixas-posicionamento.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="cabecalho" id="inicio">
+      <p class="identificacao">Tecnologias Web · Aula 10 · Prática de CSS</p>
+      <h1>Encontro Web no Campus</h1>
+      <p>Documento de estudo sobre dimensões, espaçamentos e posicionamento de elementos de um evento acadêmico.</p>
+      <nav aria-label="Seções da prática">
+        <a href="#programacao">Programação</a>
+        <a href="#medicoes">Medições</a>
+        <a href="#fluxo">Fluxo</a>
+        <a href="#rolagem">Rolagem</a>
+        <a href="#noticias">Notícia</a>
+        <a href="#empilhamento">Empilhamento</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="etapa" id="programacao" aria-labelledby="titulo-programacao">
+        <h2 id="titulo-programacao">Cartão da programação</h2>
+        <article class="atividade">
+          <span class="selo">Oficina</span>
+          <h3>Modelo de caixas e posicionamento em CSS</h3>
+          <p class="metadados">8h30 · Laboratório de informática · Duração: 90 minutos</p>
+          <p>A atividade aborda a relação entre conteúdo, espaço interno, bordas e margens, além das referências utilizadas no posicionamento.</p>
+        </article>
+        <article class="atividade">
+          <span class="selo">Conversa</span>
+          <h3>Dimensões, conteúdo variável e preservação da ordem de leitura em documentos para diferentes condições de visualização</h3>
+          <p class="metadados">10h15 · Auditório · Duração: 45 minutos</p>
+          <p>A sessão discute o comportamento das caixas quando o texto cresce, a área disponível diminui ou a leitura utiliza ampliação.</p>
+        </article>
+        <article class="atividade">
+          <span class="selo">Mostra</span>
+          <h3>Resultados dos experimentos de CSS</h3>
+          <p class="metadados">14h · Sala de projetos · Duração: 60 minutos</p>
+          <p>Os grupos apresentam comparações de medidas, referências de posicionamento e limites dos contextos de empilhamento.</p>
+        </article>
+        <p class="nota">Cada selo pertence ao seu cartão. A região superior reservada nos cartões será necessária quando os selos receberem posicionamento absoluto.</p>
+      </section>
+
+      <section class="etapa" id="medicoes" aria-labelledby="titulo-medicoes">
+        <h2 id="titulo-medicoes">Amostras para medição</h2>
+        <h3>Content-box e border-box</h3>
+        <p>As duas amostras possuem o mesmo texto e receberão os mesmos valores de largura, padding e borda.</p>
+        <div class="area-teste" tabindex="0" role="region" aria-label="Amostras de dimensionamento com rolagem local">
+          <div class="amostra-box caixa-conteudo">Amostra content-box</div>
+          <div class="amostra-box caixa-borda">Amostra border-box</div>
+        </div>
+
+        <h3>Margens verticais entre parágrafos</h3>
+        <p>A distância entre os parágrafos permite comparar margens adjacentes. O contêiner já possui contenção de margens nas suas extremidades.</p>
+        <div class="colapso">
+          <p class="margem-a">Apresentação dos projetos.</p>
+          <p class="margem-b">Discussão dos resultados.</p>
+        </div>
+
+        <h3>Unidades relativas à fonte</h3>
+        <p>Os dois elementos receberão tamanho de fonte de 20px. A diferença será a referência usada pelo padding.</p>
+        <div class="area-teste" tabindex="0" role="region" aria-label="Comparação de padding em em e rem">
+          <div class="unidade-em">Padding definido em em.</div>
+          <div class="unidade-rem">Padding definido em rem.</div>
+        </div>
+
+        <h3>Porcentagens de largura e altura</h3>
+        <p>O elemento pai receberá dimensões definidas. O filho possui contorno visual próprio e conteúdo breve.</p>
+        <div class="area-teste" tabindex="0" role="region" aria-label="Amostra de dimensões percentuais">
+          <div class="medida-pai"><div class="medida-filho">50% × 50%</div></div>
+        </div>
+
+        <h3 id="titulo-avisos">Avisos da organização</h3>
+        <div class="avisos" tabindex="0" role="region" aria-labelledby="titulo-avisos">
+          <p>O credenciamento ocorre no hall do bloco de ensino, a partir das 8h. A identificação dos participantes é realizada pela equipe de apoio.</p>
+          <p>As apresentações de projetos estão organizadas por tema. Cada grupo dispõe de um período para apresentar sua página e explicar as decisões de estrutura e estilo.</p>
+          <p>Os laboratórios possuem postos de trabalho destinados às oficinas. Os arquivos utilizados nas atividades estão disponíveis localmente.</p>
+          <p>Os horários das sessões são informados na programação do evento. Eventuais mudanças de sala serão registradas neste quadro de avisos.</p>
+          <p>O intervalo entre as sessões permite a circulação pelos espaços de exposição. As áreas de passagem devem permanecer desobstruídas.</p>
+          <p>A sessão final reúne observações sobre legibilidade, comportamento das caixas e adaptação dos documentos às condições de leitura.</p>
+        </div>
+      </section>
+
+      <section class="etapa" id="fluxo" aria-labelledby="titulo-fluxo">
+        <h2 id="titulo-fluxo">Fluxo normal e deslocamento</h2>
+        <p>Os blocos A, B e C aparecem nesta ordem no documento. A amostra permite comparar a posição de B e o espaço ocupado pelos demais elementos.</p>
+        <div class="palco-fluxo" aria-label="Três blocos em sequência">
+          <div class="fluxo-a">Bloco A</div>
+          <div class="fluxo-b">Bloco B</div>
+          <div class="fluxo-c">Bloco C</div>
+        </div>
+      </section>
+
+      <section class="etapa" id="rolagem" aria-labelledby="titulo-rolagem">
+        <h2 id="titulo-rolagem">Referências durante a rolagem</h2>
+        <h3 id="titulo-programacao-rolavel">Programação da tarde</h3>
+        <div class="programacao-rolavel" tabindex="0" role="region" aria-labelledby="titulo-programacao-rolavel">
+          <p>Este trecho antecede o cabeçalho da sessão. Ele faz parte da mesma região de conteúdo.</p>
+          <h3 class="titulo-sticky">Sessão de apresentações</h3>
+          <p>14h — Apresentação dos projetos de estruturação de documentos HTML.</p>
+          <p>14h15 — Discussão sobre semântica e organização da informação.</p>
+          <p>14h30 — Apresentação das decisões de tipografia e legibilidade.</p>
+          <p>14h45 — Comparação de caixas, dimensões e espaçamentos.</p>
+          <p>15h — Análise do fluxo dos elementos e das referências de posicionamento.</p>
+          <p>15h15 — Observações sobre rolagem e acesso ao conteúdo excedente.</p>
+          <p>15h30 — Discussão dos resultados e registro das conclusões.</p>
+          <p>15h45 — Encerramento da sessão de apresentações.</p>
+        </div>
+
+        <h3 id="titulo-janela-fixa">Documento com posicionamento fixo</h3>
+        <p>O documento abaixo possui sua própria janela de visualização. O indicador pertence a esse documento, e não à página principal.</p>
+        <div class="quadro-fixo" tabindex="0" role="region" aria-labelledby="titulo-janela-fixa">
+          <iframe class="janela-fixa" title="Documento de comparação com indicador fixo" src="caixas-posicionamento-fixo.html" tabindex="0" sandbox></iframe>
+        </div>
+        <p class="nota">O mesmo documento está disponível em <a href="caixas-posicionamento-fixo.html">arquivo separado</a>. A rolagem dentro da janela e a rolagem da página principal são independentes.</p>
+      </section>
+
+      <section class="etapa" id="noticias" aria-labelledby="titulo-noticias">
+        <h2 id="titulo-noticias">Texto em torno de uma figura</h2>
+        <article class="noticia" aria-labelledby="titulo-noticia">
+          <h3 id="titulo-noticia">Localização das atividades</h3>
+          <figure class="mapa-evento">
+            <svg xmlns="http://www.w3.org/2000/svg" width="112" height="140" viewBox="0 0 112 140" role="img" aria-labelledby="titulo-mapa descricao-mapa">
+              <title id="titulo-mapa">Mapa simplificado do evento</title>
+              <desc id="descricao-mapa">O auditório fica na parte superior do bloco de ensino e o laboratório na parte inferior, ligados por um corredor central.</desc>
+              <rect x="1" y="1" width="110" height="138" rx="4" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+              <rect x="12" y="15" width="88" height="38" fill="#bae6fd" stroke="#0369a1"/>
+              <text x="56" y="39" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#0c4a6e">Auditório</text>
+              <path d="M56 53v29" fill="none" stroke="#0369a1" stroke-width="6"/>
+              <rect x="12" y="82" width="88" height="42" fill="#bbf7d0" stroke="#166534"/>
+              <text x="56" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#14532d">Laboratório</text>
+            </svg>
+          </figure>
+          <p class="texto-noticia">A mostra ocorre no bloco de ensino.</p>
+          <p class="encerramento-noticia">O credenciamento encerra às 8h.</p>
+        </article>
+        <p class="nota">O texto é breve para permitir a comparação da altura do artigo com a altura da figura.</p>
+      </section>
+
+      <section class="etapa" id="empilhamento" aria-labelledby="titulo-empilhamento">
+        <h2 id="titulo-empilhamento">Hierarquia de empilhamento</h2>
+        <p>O grupo B ocorre depois do grupo A no documento. O filho pertence ao grupo A; os rótulos permitem identificar as caixas sobrepostas.</p>
+        <div class="pilha" role="group" aria-label="Amostra de empilhamento com grupos A e B e um filho dentro do grupo A">
+          <div class="grupo-a">Grupo A<div class="filho-a">Filho de A<br><small>z-index: 99 no resultado final</small></div></div>
+          <div class="grupo-b">Grupo B<br><small>z-index: 2 no resultado final</small></div>
+        </div>
+        <p class="nota">A região externa já possui um contexto próprio para manter a comparação restrita à amostra.</p>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>Atividade de Tecnologias Web · Modelo de caixas, dimensionamento, fluxo e posicionamento.</p>
+      <p><a href="#inicio">Início do documento</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,231 @@
+/* Aula 10 - Caixas e posicionamento */
+
+/* ===== Apresentação geral ===== */
+*, *::before, *::after { box-sizing: border-box; }   /* etapa 1 */
+html { font-size: 100%; }                            /* etapa 3 */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+  color: #1f2933;
+  background: #f4f6f8;
+}
+
+h1, h2, h3 { line-height: 1.2; color: #12344d; }
+a { color: #0b5cad; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+iframe:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #d9480f;
+  outline-offset: 2px;
+}
+
+/* ===== Etapa 1: modelo de caixas ===== */
+.amostra-box {
+  width: 240px;
+  padding: 20px;
+  border: 4px solid #2f6f9f;
+  margin: 12px;
+  background: #e3f0fa;
+}
+.caixa-conteudo { box-sizing: content-box; }
+.caixa-borda    { box-sizing: border-box; }
+
+/* ===== Etapa 2: largura, cartões e margens ===== */
+.pagina {
+  width: calc(100% - 2rem);
+  max-width: 64rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.atividade {
+  position: relative;              /* etapa 7: referência do selo */
+  margin: 1.5rem 0;
+  padding: 1.5rem;
+  padding-top: 4rem;               /* etapa 7: espaço do selo */
+  border: 2px solid #9fb3c8;
+  border-radius: 8px;
+  min-height: 10rem;
+  background: #ffffff;
+}
+
+.margem-a { margin: 0 0 24px; }
+.margem-b { margin: 40px 0 0; }
+
+.area-teste { overflow: auto; }
+.colapso    { display: flow-root; }
+
+/* ===== Etapa 3: em e rem ===== */
+.unidade-em, .unidade-rem {
+  font-size: 20px;                 /* teste temporário: 24px */
+  background: #fff3bf;
+  border: 1px solid #e0a800;
+}
+.unidade-em  { padding: 1em; }
+.unidade-rem { padding: 1rem; }
+
+/* ===== Etapa 4: dimensões percentuais ===== */
+.medida-pai {
+  width: 240px;
+  max-width: 100%;
+  height: 160px;                   /* teste temporário: auto */
+  background: #d3f9d8;
+  outline: 2px solid #2b8a3e;
+}
+.medida-filho {
+  width: 50%;
+  height: 50%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #8ce99a;
+}
+
+/* ===== Etapa 5: conteúdo excedente ===== */
+.avisos {
+  width: 90%;
+  max-width: 28rem;
+  min-height: 6rem;
+  max-height: 9rem;
+  overflow: auto;                  /* testar: visible, hidden, clip, scroll */
+  padding: 0 1rem;
+  border: 2px solid #9fb3c8;
+  background: #f8f9fa;
+}
+
+/* ===== Etapa 6: fluxo normal e relativo ===== */
+.palco-fluxo {
+  position: relative;
+  min-height: 230px;
+  overflow: visible;
+  padding: .5rem;
+  border: 2px dashed #7950f2;
+  background: #f3f0ff;
+}
+.fluxo-b {
+  position: relative;              /* testar: static, absolute */
+  top: 12px;
+  left: 16px;
+  background: #d0bfff;
+}
+
+/* ===== Etapa 7: selos ===== */
+.selo {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: .25rem .6rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #12344d;
+}
+
+/* ===== Etapa 8: indicador fixo ===== */
+iframe {
+  width: 100%;
+  height: 18rem;
+  border: 2px solid #9fb3c8;
+  background: #ffffff;
+}
+.documento-fixo {
+  padding: 1rem;
+  padding-right: calc(6rem + 24px);   /* faixa reservada à direita */
+  padding-bottom: 5rem;               /* espaço inferior */
+  background: #ffffff;
+  overflow-wrap: anywhere;
+}
+.documento-fixo .indicador-fixo {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  width: 6rem;
+  margin: 0;
+  padding: .5rem;
+  border-radius: 8px;
+  font-size: .875rem;
+  text-align: center;
+  color: #ffffff;
+  background: #0b5cad;
+}
+
+/* ===== Etapa 9: título aderente ===== */
+.programacao-rolavel {
+  max-height: 14rem;
+  overflow: auto;
+  border: 2px solid #9fb3c8;
+}
+.titulo-sticky {
+  position: sticky;
+  top: 0;                          /* teste temporário: desativar */
+  z-index: 1;
+  margin: 0;
+  padding: .5rem 1rem;
+  color: #ffffff;
+  background: #12344d;
+}
+
+/* ===== Etapa 10: float, clear e contenção ===== */
+.mapa-evento {
+  float: left;
+  width: 112px;
+  height: 140px;
+  margin: 0 1rem .5rem 0;
+  background: #ffe8cc;
+}
+.noticia {
+  display: flow-root;
+  padding: .75rem;
+  border: 2px solid #e8590c;
+}
+.encerramento-noticia { clear: both; }
+
+/* ===== Etapa 11: camadas ===== */
+.pilha {
+  position: relative;
+  isolation: isolate;
+  min-height: 15rem;
+  border: 2px dashed #495057;
+}
+.grupo-a {
+  position: absolute;
+  top: .5rem;
+  left: .5rem;
+  width: 60%;
+  height: 9rem;
+  z-index: 1;                      /* testar: 3, auto, 0 */
+  background: #a5d8ff;
+  border: 2px solid #1971c2;
+}
+.filho-a {
+  position: absolute;
+  top: 3rem;
+  left: 40%;
+  width: 80%;
+  height: 7rem;
+  z-index: 99;                     /* testar: 999 */
+  background: #ffec99;
+  border: 2px solid #e67700;
+}
+.grupo-b {
+  position: absolute;
+  top: 5rem;
+  right: .5rem;
+  width: 52%;
+  height: 8rem;
+  z-index: 2;
+  background: #ffc9c9;
+  border: 2px solid #c92a2a;
+}
+
+/* ===== Distinção visual das amostras ===== */
+nav a { display: inline-block; margin: 0 .75rem .25rem 0; }
+.palco-fluxo > div { padding: .75rem; border: 1px solid #5f3dc4; }
+.fluxo-a, .fluxo-c { background: #e5dbff; }
+.programacao-rolavel > p { padding: 0 1rem; }
